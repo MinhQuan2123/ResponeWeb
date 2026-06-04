@@ -1,0 +1,86 @@
+/* ==========================================================================
+   CẤU HÌNH CƠ BẢN (Áp dụng chung)
+   ========================================================================== */
+body {
+    background-color: #dedede;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+p {
+   font-size: 25px;
+   font-family: Arial, sans-serif;
+   text-align: center;
+}
+
+/* Đảm bảo mọi phần tử đều tính toán kích thước chuẩn bao gồm cả padding */
+* {
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   MÀN HÌNH MẶC ĐỊNH (Dưới 772px - Dành cho Điện thoại)
+   Các khối div sẽ xếp dọc, chiếm gần hết chiều ngang màn hình
+   ========================================================================== */
+div {
+    display: block;        /* Xếp chồng theo chiều dọc trên điện thoại */
+    width: 90%;            /* Chiếm 90% chiều rộng màn hình */
+    margin: 20px auto;     /* Căn giữa khối div */
+    text-align: center;
+}
+
+div img {
+    width: 100%;           /* Ảnh tự động căng đầy khối div */
+    max-width: 250px;      /* Giới hạn ảnh không bị quá to trên điện thoại */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;    /* Bo góc nhẹ cho ảnh trông đẹp hơn */
+}
+
+
+/* ==========================================================================
+   TRUY VẤN #1: Chế độ xem máy tính bảng (Từ 772px đến 997px)
+   ========================================================================== */
+@media (min-width: 772px) {
+    div {
+        display: inline-block; /* Giúp các khối div nằm cạnh nhau */
+        vertical-align: top;   /* Căn thẳng hàng phía trên */
+        width: 45vw;           /* 45% chiều rộng màn hình (Theo yêu cầu) */
+        margin: 20px 2.5vw;    /* Khoảng cách xung quanh để chia đều 2 bên */
+    }
+
+    div img {
+        max-width: 100%;       /* Cho phép ảnh co giãn thoải mái trong div */
+        width: auto;           /* Giữ nguyên tỉ lệ gốc của ảnh */
+        height: 30vh;          /* Chiều cao cố định bằng 30% chiều cao màn hình */
+        max-height: 30vh;      /* Chiều cao tối đa bằng 30% màn hình (Theo yêu cầu) */
+        object-fit: contain;   /* Đảm bảo ảnh không bị méo, giữ nguyên hình vuông */
+    }
+}
+
+
+/* ==========================================================================
+   TRUY VẤN #2: Chế độ xem màn hình lớn (Từ 998px trở lên)
+   ========================================================================== */
+@media (min-width: 998px) {
+    div {
+        width: 30vw;           /* 30% chiều rộng màn hình (Theo yêu cầu) */
+        margin: 20px 1.6vw;    /* Khoảng cách vừa đủ để 3 khối nằm vừa 1 hàng */
+    }
+    
+    /* Thuộc tính ảnh tự động kế thừa từ mốc 772px sang, không cần viết lại */
+}
